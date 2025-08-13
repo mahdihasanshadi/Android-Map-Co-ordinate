@@ -11,7 +11,7 @@ class SafeImage extends StatelessWidget {
   final BorderRadius? borderRadius;
 
   const SafeImage({
-    Key? key,
+    super.key,
     required this.imageUrl,
     this.width,
     this.height,
@@ -19,7 +19,7 @@ class SafeImage extends StatelessWidget {
     this.placeholder,
     this.errorWidget,
     this.borderRadius,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -101,13 +101,13 @@ class SimpleSafeImage extends StatelessWidget {
   final BorderRadius? borderRadius;
 
   const SimpleSafeImage({
-    Key? key,
+    super.key,
     required this.imageUrl,
     this.width,
     this.height,
     this.fit = BoxFit.cover,
     this.borderRadius,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

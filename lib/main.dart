@@ -2,8 +2,16 @@ import 'package:flutter/material.dart';
 import 'screens/entity_list_screen.dart';
 import 'screens/map_screen.dart';
 import 'screens/entity_form_screen.dart';
+import 'services/connectivity_service.dart';
+import 'widgets/offline_status_indicator.dart';
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  // Initialize connectivity monitoring
+  final connectivityService = ConnectivityService();
+  await connectivityService.initialize();
+
   runApp(const MyApp());
 }
 
@@ -77,7 +85,14 @@ class HomeScreen extends StatelessWidget {
           ],
         ),
       ),
-      body: const Center(child: Text('Select an option from the menu.')),
+      body: Column(
+        children: [
+          const OfflineStatusIndicator(),
+          Expanded(
+            child: const Center(child: Text('Select an option from the menu.')),
+          ),
+        ],
+      ),
     );
   }
 }

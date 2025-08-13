@@ -26,13 +26,28 @@ class _EntityListScreenState extends State<EntityListScreen> {
     });
   }
 
+  void _forceRefresh() {
+    setState(() {
+      _entitiesFuture = ApiService().refreshEntities();
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Entities'),
         actions: [
-          IconButton(icon: const Icon(Icons.refresh), onPressed: _loadEntities),
+          IconButton(
+            icon: const Icon(Icons.refresh),
+            onPressed: _loadEntities,
+            tooltip: 'Refresh from cache',
+          ),
+          IconButton(
+            icon: const Icon(Icons.cloud_download),
+            onPressed: _forceRefresh,
+            tooltip: 'Force refresh from API',
+          ),
         ],
       ),
       body: FutureBuilder<List<Entity>>(
